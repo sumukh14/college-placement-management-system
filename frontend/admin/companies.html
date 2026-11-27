@@ -2,530 +2,241 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Companies | CampusConnect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css?v=5.0">
+    <link rel="stylesheet" href="../css/f4-style.css?v=5.0">
+    <style>
+        .search-container-box {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .search-container-box .search-field {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+        .search-container-box .search-field span {
+            position: absolute;
+            left: 14px;
+            color: #9CA3AF;
+        }
+        .search-container-box input {
+            width: 100%;
+            padding: 10px 14px 10px 38px;
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .search-container-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        .empty-admin-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            background: #fff;
+            border-radius: var(--radius);
+            border: 1px dashed #CBD5E1;
+            color: #64748B;
+        }
 
-    <title>Companies | Placement Portal</title>
-    <link rel="stylesheet" href="../css/main.css">
-    <link rel="stylesheet" href="../css/f4-style.css">
-    
-
+        /* Status Badges for All Companies */
+        .badge {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #ffffff !important;
+            white-space: nowrap;
+        }
+        .badge.open,
+        .badge.active {
+            background: #10B981 !important;
+            color: #ffffff !important;
+        }
+        .badge.upcoming {
+            background: #3B82F6 !important;
+            color: #ffffff !important;
+        }
+        .badge.completed {
+            background: #64748B !important;
+            color: #ffffff !important;
+        }
+        .badge.interview {
+            background: #8B5CF6 !important;
+            color: #ffffff !important;
+        }
+    </style>
 </head>
 
 <body>
-
-    <!-- Navbar -->
-    <header class="navbar">
-
-        <div class="nav-container">
-
-            <a href="admin-dashboard.html" class="brand">
-                Placement Portal
-            </a>
-
-            <nav>
-
-                <ul class="nav-links">
-
-                    <li>
-                        <a href="admin-dashboard.html">
-                            Dashboard
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="companies.html" class="active">
-                            Companies
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="results.html">
-                            Results
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#">
-                            Logout
-                        </a>
-                    </li>
-
-                </ul>
-
-            </nav>
-
-        </div>
-
+    <header class="topbar">
+        <a class="brand" href="admin-dashboard.html">
+            <span class="brand-mark admin-mark">CC</span> CampusConnect <span class="badge-role">Admin</span>
+        </a>
+        <nav aria-label="Admin navigation">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a class="active" href="companies.html">Companies</a>
+            <a href="students.html">Students</a>
+            <a href="applications.html">Applications</a>
+            <a href="results.html">Results</a>
+            <a href="../index.html">Logout</a>
+        </nav>
+        <div class="user-chip"><span class="avatar admin-avatar">AD</span><span>Admin Officer</span></div>
     </header>
-
 
     <main class="container">
 
         <section class="page-header">
-
-            <h1>
-                Company Placement Drives
-            </h1>
-
-            <p>
-                Manage and review participating companies and their recruitment requirements.
-            </p>
-
+            <div>
+                <h1>Company Placement Drives</h1>
+                <p>Manage and review participating companies and recruitment criteria (Connected to REST API).</p>
+            </div>
+            <div style="font-weight: 700; color: var(--primary-color); font-size: 14px;">
+                <span id="adminCompanyCount">12</span> Companies Listed
+            </div>
         </section>
 
-
-        <section class="company-grid">
-
-
-            <!-- Company 1 -->
-            <article class="company-card">
-
-                <div class="company-top">
-
-                    <div>
-
-                        <h2>
-                            TechNova Solutions
-                        </h2>
-
-                        <p class="role">
-                            Software Development Engineer
-                        </p>
-
-                    </div>
-
-                    <span class="badge shortlisted">
-                        Open Drive
-                    </span>
-
-                </div>
-
-
-                <div class="company-details">
-
-                    <div class="detail-item">
-                        <span class="detail-label">Package</span>
-                        <span class="detail-value">₹9.5 LPA</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Location</span>
-                        <span class="detail-value">Noida, Uttar Pradesh</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Minimum CGPA</span>
-                        <span class="detail-value">7.0</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Backlogs</span>
-                        <span class="detail-value">No active backlogs</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Eligible Branches</span>
-                        <span class="detail-value">CSE, IT, ECE</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Drive Status</span>
-                        <span class="detail-value">Applications Open</span>
-                    </div>
-
-                </div>
-
-
-                <div class="company-actions">
-
-                    <a href="#" class="btn">
-                        Edit
-                    </a>
-
-                    <a href="#" class="btn secondary">
-                        View
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- Company 2 -->
-            <article class="company-card">
-
-                <div class="company-top">
-
-                    <div>
-
-                        <h2>
-                            CloudMatrix Technologies
-                        </h2>
-
-                        <p class="role">
-                            Cloud Security Associate
-                        </p>
-
-                    </div>
-
-                    <span class="badge interview">
-                        Interview
-                    </span>
-
-                </div>
-
-
-                <div class="company-details">
-
-                    <div class="detail-item">
-                        <span class="detail-label">Package</span>
-                        <span class="detail-value">₹8.2 LPA</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Location</span>
-                        <span class="detail-value">Gurugram, Haryana</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Minimum CGPA</span>
-                        <span class="detail-value">7.2</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Backlogs</span>
-                        <span class="detail-value">No active backlogs</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Eligible Branches</span>
-                        <span class="detail-value">CSE, IT</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Drive Status</span>
-                        <span class="detail-value">Interviews in Progress</span>
-                    </div>
-
-                </div>
-
-
-                <div class="company-actions">
-
-                    <a href="#" class="btn">
-                        Edit
-                    </a>
-
-                    <a href="#" class="btn secondary">
-                        View
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- Company 3 -->
-            <article class="company-card">
-
-                <div class="company-top">
-
-                    <div>
-
-                        <h2>
-                            FinEdge Analytics
-                        </h2>
-
-                        <p class="role">
-                            Data Analyst
-                        </p>
-
-                    </div>
-
-                    <span class="badge applied">
-                        Applications
-                    </span>
-
-                </div>
-
-
-                <div class="company-details">
-
-                    <div class="detail-item">
-                        <span class="detail-label">Package</span>
-                        <span class="detail-value">₹7.0 LPA</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Location</span>
-                        <span class="detail-value">Delhi NCR</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Minimum CGPA</span>
-                        <span class="detail-value">6.5</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Backlogs</span>
-                        <span class="detail-value">Maximum 1</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Eligible Branches</span>
-                        <span class="detail-value">CSE, IT, ECE, EEE</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Drive Status</span>
-                        <span class="detail-value">Applications Open</span>
-                    </div>
-
-                </div>
-
-
-                <div class="company-actions">
-
-                    <a href="#" class="btn">
-                        Edit
-                    </a>
-
-                    <a href="#" class="btn secondary">
-                        View
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- Company 4 -->
-            <article class="company-card">
-
-                <div class="company-top">
-
-                    <div>
-
-                        <h2>
-                            SecureSphere Labs
-                        </h2>
-
-                        <p class="role">
-                            SOC Analyst
-                        </p>
-
-                    </div>
-
-                    <span class="badge selected">
-                        Completed
-                    </span>
-
-                </div>
-
-
-                <div class="company-details">
-
-                    <div class="detail-item">
-                        <span class="detail-label">Package</span>
-                        <span class="detail-value">₹6.8 LPA</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Location</span>
-                        <span class="detail-value">Bengaluru, Karnataka</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Minimum CGPA</span>
-                        <span class="detail-value">7.0</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Backlogs</span>
-                        <span class="detail-value">No active backlogs</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Eligible Branches</span>
-                        <span class="detail-value">CSE, IT, Cybersecurity</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Drive Status</span>
-                        <span class="detail-value">Drive Completed</span>
-                    </div>
-
-                </div>
-
-
-                <div class="company-actions">
-
-                    <a href="#" class="btn">
-                        Edit
-                    </a>
-
-                    <a href="#" class="btn secondary">
-                        View
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- Company 5 -->
-            <article class="company-card">
-
-                <div class="company-top">
-
-                    <div>
-
-                        <h2>
-                            Innovent Motors
-                        </h2>
-
-                        <p class="role">
-                            Graduate Engineer Trainee
-                        </p>
-
-                    </div>
-
-                    <span class="badge applied">
-                        Upcoming
-                    </span>
-
-                </div>
-
-
-                <div class="company-details">
-
-                    <div class="detail-item">
-                        <span class="detail-label">Package</span>
-                        <span class="detail-value">₹6.2 LPA</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Location</span>
-                        <span class="detail-value">Pune, Maharashtra</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Minimum CGPA</span>
-                        <span class="detail-value">6.5</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Backlogs</span>
-                        <span class="detail-value">Maximum 1</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Eligible Branches</span>
-                        <span class="detail-value">ME, ECE, EEE</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Drive Status</span>
-                        <span class="detail-value">Drive Scheduled</span>
-                    </div>
-
-                </div>
-
-
-                <div class="company-actions">
-
-                    <a href="#" class="btn">
-                        Edit
-                    </a>
-
-                    <a href="#" class="btn secondary">
-                        View
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- Company 6 -->
-            <article class="company-card">
-
-                <div class="company-top">
-
-                    <div>
-
-                        <h2>
-                            WebCore Digital
-                        </h2>
-
-                        <p class="role">
-                            Frontend Developer
-                        </p>
-
-                    </div>
-
-                    <span class="badge shortlisted">
-                        Shortlisted
-                    </span>
-
-                </div>
-
-
-                <div class="company-details">
-
-                    <div class="detail-item">
-                        <span class="detail-label">Package</span>
-                        <span class="detail-value">₹5.8 LPA</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Location</span>
-                        <span class="detail-value">Noida, Uttar Pradesh</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Minimum CGPA</span>
-                        <span class="detail-value">6.0</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Backlogs</span>
-                        <span class="detail-value">No active backlogs</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Eligible Branches</span>
-                        <span class="detail-value">CSE, IT, ECE</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Drive Status</span>
-                        <span class="detail-value">Shortlisting Complete</span>
-                    </div>
-
-                </div>
-
-
-                <div class="company-actions">
-
-                    <a href="#" class="btn">
-                        Edit
-                    </a>
-
-                    <a href="#" class="btn secondary">
-                        View
-                    </a>
-
-                </div>
-
-            </article>
-
+        <!-- Admin Search Bar -->
+        <section class="search-container-box">
+            <div class="search-field">
+                <span>🔍</span>
+                <input type="text" id="adminCompanySearchInput" placeholder="Search companies by name, role, package, location or branches (e.g. Infosys, TCS, CSE, 6 LPA)..." autocomplete="off">
+            </div>
+        </section>
+
+        <!-- Dynamic Company Grid Container -->
+        <section id="adminCompanyGrid" class="company-grid">
+            <!-- Dynamically populated or updated via JS -->
         </section>
 
     </main>
 
+    <!-- JavaScript Stack -->
+    <script src="../js/data.js?v=5.0"></script>
+    <script src="../js/api.js?v=5.0"></script>
+    <script src="../js/auth.js?v=5.0"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            const grid = document.getElementById("adminCompanyGrid");
+            const searchInput = document.getElementById("adminCompanySearchInput");
+            const countDisplay = document.getElementById("adminCompanyCount");
+
+            let companies = [];
+            try {
+                if (typeof apiGetCompanies === "function") {
+                    companies = await apiGetCompanies();
+                } else {
+                    companies = getCompanies();
+                }
+            } catch (e) {
+                companies = getCompanies();
+            }
+
+            function renderAdminCompanies(list) {
+                if (countDisplay) countDisplay.textContent = list.length;
+                if (!grid) return;
+
+                if (list.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-admin-state">
+                            <h3>🔍 No matching companies found</h3>
+                            <p>Try searching with another keyword or clear the search field.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = list.map(c => `
+                    <article class="company-card">
+                        <div class="company-top">
+                            <div>
+                                <h2>${escapeHtml(c.name)}</h2>
+                                <p class="role">${escapeHtml(c.role || 'Software Engineer')}</p>
+                            </div>
+                            <span class="badge ${c.badgeClass || 'open'}">${escapeHtml(c.statusBadge || 'Open Drive')}</span>
+                        </div>
+
+                        <div class="company-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Package</span>
+                                <span class="detail-value">${escapeHtml(c.pkg || '₹6.0 LPA')}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Location</span>
+                                <span class="detail-value">${escapeHtml(c.location || 'Pan India')}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Minimum CGPA</span>
+                                <span class="detail-value">${(c.minCpi || 6.0).toFixed(1)}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Backlogs</span>
+                                <span class="detail-value">${escapeHtml(c.backlogs || 'No active backlogs')}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Eligible Branches</span>
+                                <span class="detail-value">${escapeHtml((c.branches || ['CSE', 'IT']).join(', '))}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Drive Date</span>
+                                <span class="detail-value">${escapeHtml(c.driveDate || 'TBD')}</span>
+                            </div>
+                        </div>
+
+                        <div class="company-actions">
+                            <a href="#" class="btn" onclick="event.preventDefault(); alert('Edit ${escapeHtml(c.name)}: Feature available in full admin mode.');">Edit</a>
+                            <a href="#" class="btn secondary" onclick="event.preventDefault(); alert('Drive Details for ${escapeHtml(c.name)} - Package: ${escapeHtml(c.pkg)}');">View</a>
+                        </div>
+                    </article>
+                `).join("");
+            }
+
+            renderAdminCompanies(companies);
+
+            if (searchInput) {
+                searchInput.addEventListener("input", function () {
+                    const q = this.value.trim().toLowerCase();
+                    if (!q) {
+                        renderAdminCompanies(companies);
+                        return;
+                    }
+                    const filtered = companies.filter(c => 
+                        c.name.toLowerCase().includes(q) ||
+                        (c.role || "").toLowerCase().includes(q) ||
+                        (c.location || "").toLowerCase().includes(q) ||
+                        (c.pkg || "").toLowerCase().includes(q) ||
+                        (c.branches || []).some(b => b.toLowerCase().includes(q))
+                    );
+                    renderAdminCompanies(filtered);
+                });
+            }
+
+            function escapeHtml(str) {
+                if (!str) return "";
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+        });
+    </script>
 </body>
 
 </html>

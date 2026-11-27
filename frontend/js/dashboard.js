@@ -1,0 +1,96 @@
+/**
+ * CampusConnect - Student Dashboard Controller (dashboard.js)
+ * Updates real-time metrics for available drives, submitted applications,
+ * shortlisted offers, and upcoming calendar drives.
+ */
+
+document.addEventListener("DOMContentLoaded", function () {
+  initDashboardMetrics();
+});
+
+async function initDashboardMetrics() {
+  const user = getActiveStudentUser();
+
+  let companies = [];
+  let apps = [];
+
+  try {
+    if (typeof apiGetCompanies === "function") {
+      companies = await apiGetCompanies();
+    } else {
+      companies = getCompanies();
+    }
+
+    if (typeof apiGetApplications === "function") {
+      apps = await apiGetApplications(user ? user.rollNo : null);
+    } else {
+      apps = getApplications();
+    }
+  } catch (err) {
+    console.error("Dashboard data load error:", err);
+    companies = getCompanies();
+    apps = getApplications();
+  }
+
+  // 1. Update Activity Cards
+  const drivesCountElem = document.querySelector(".activity-cards .card:nth-child(1) p");
+  const appsCountElem = document.querySelector(".activity-cards .card:nth-child(2) p");
+  const shortlistedElem = document.querySelector(".activity-cards .card:nth-child(3) p");
+
+  if (drivesCountElem) drivesCountElem.textContent = companies.length;
+  if (appsCountElem) appsCountElem.textContent = apps.length;
+
+  if (shortlistedElem) {
+    const shortlistedCount = apps.filter(a => 
+      (a.status || "").toLowerCase().includes("shortlist") || 
+      (a.status || "").toLowerCase().includes("interview") || 
+      (a.status || "").toLowerCase().includes("select")
+    ).length;
+    shortlistedElem.textContent = shortlistedCount;
+  }
+
+  // 2. Upcoming Drive Preview
+  const upcomingCard = document.querySelector(".upcoming-drives .drive-card");
+  if (upcomingCard && companies.length > 0) {
+    // Pick first open or upcoming drive
+    const nextDrive = companies.find(c => 
+      (c.statusBadge || "").toLowerCase().includes("open") || 
+      (c.statusBadge || "").toLowerCase().includes("upcoming")
+    ) || companies[0];
+
+    const h3 = upcomingCard.querySelector("h3");
+    const roleP = upcomingCard.querySelectorAll("p")[0];
+    const dateP = upcomingCard.querySelectorAll("p")[1];
+    const btn = upcomingCard.querySelector("button");
+
+    if (h3) h3.textContent = nextDrive.name;
+    if (roleP) roleP.textContent = `${nextDrive.role || 'Software Engineer'} · ${nextDrive.pkg || '₹6 LPA'}`;
+    if (dateP) dateP.textContent = `Drive Date: ${nextDrive.driveDate || 'Upcoming'}`;
+    if (btn) {
+      btn.onclick = function () {
+        window.location.href = "placement-drives.html";
+      };
+    }
+  }
+
+  // 3. Fix Quick Links hrefs
+  const quickLinks = document.querySelectorAll(".quick-links-container .quick-link");
+  if (quickLinks.length >= 3) {
+    quickLinks[0].href = "profile.html";
+    quickLinks[1].href = "placement-drives.html";
+    quickLinks[2].href = "application-status.html";
+  }
+}
+
+function getActiveStudentUser() {
+  const raw = localStorage.getItem("currentUser");
+  if (raw) {
+    try {
+      return JSON.parse(raw);
+    } catch (e) {}
+  }
+  return {
+    name: "Student",
+    rollNo: "2415001243"
+  };
+}

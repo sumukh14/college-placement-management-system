@@ -1,0 +1,20 @@
+{
+  "name": "college-placement-management-system",
+  "version": "1.0.0",
+  "description": "College Placement and Career Management System - REST API powered by JSON Server",
+  "scripts": {
+    "start": "json-server db.json --port 3000",
+    "server": "json-server db.json --port 3000"
+  },
+  "keywords": [
+    "placement",
+    "management",
+    "json-server",
+    "rest-api"
+  ],
+  "author": "CampusConnect Team",
+  "license": "ISC",
+  "devDependencies": {
+    "json-server": "^0.17.4"
+  }
+}

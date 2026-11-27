@@ -3,43 +3,226 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Login</title>
+    <title>Student Portal | CampusConnect</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/f1-style.css">
+    <style>
+        .container.auth-container {
+            max-width: 460px;
+            margin: 50px auto 40px;
+            padding: 32px 28px;
+            box-shadow: 0 8px 30px rgba(31, 59, 92, 0.08);
+            border-radius: 14px;
+        }
+        .auth-tabs {
+            display: flex;
+            background: #EDF2F7;
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 22px;
+        }
+        .auth-tabs .tab-btn {
+            flex: 1;
+            background: transparent;
+            color: #64748B;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .auth-tabs .tab-btn.active {
+            background: #FFFFFF;
+            color: #1F3B5C;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+        .form-row {
+            display: flex;
+            gap: 12px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #E0E0E0;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #222222;
+            background-color: #FFFFFF;
+        }
+        select:focus {
+            outline: none;
+            border-color: #1F3B5C;
+        }
+        .auth-msg {
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            margin: 12px 0;
+            display: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+        }
+        .auth-msg.error {
+            color: #DC2626;
+            background: #FEE2E2;
+            border: 1px solid #FCA5A5;
+        }
+        .auth-msg.success {
+            color: #166534;
+            background: #DCFCE7;
+            border: 1px solid #86EFAC;
+        }
+        .switch-prompt {
+            text-align: center;
+            font-size: 13px;
+            color: #64748B;
+            margin-top: 16px;
+        }
+        .switch-prompt a {
+            color: #1F3B5C;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .switch-prompt a:hover {
+            color: #D4A017;
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <div class="brand">
-            <h1>College Placement Portal</h1>
-            <p>Student Login</p>
+    <div class="container auth-container">
+        <div class="login-brand">
+            <div class="brand-mark">CC</div>
+            <h2>CampusConnect</h2>
+            <p id="portalSubheading">Student Placement Portal</p>
         </div>
 
-        <form action="dashboard.html">
+        <!-- Auth Switcher Tabs -->
+        <div class="auth-tabs" role="tablist">
+            <button type="button" class="tab-btn active" id="tabLoginBtn" role="tab" aria-selected="true">Sign In</button>
+            <button type="button" class="tab-btn" id="tabRegisterBtn" role="tab" aria-selected="false">Register</button>
+        </div>
+
+        <!-- Notification Message -->
+        <div id="authAlert" class="auth-msg"></div>
+
+        <!-- 1. LOGIN FORM -->
+        <form id="studentLoginForm" action="dashboard.html">
             <div class="form-group">
                 <label for="studentName">Student Name:</label>
-                <input type="text" id="studentName" placeholder="Enter your name" required>
+                <input type="text" id="studentName" placeholder="e.g. Suraj" required>
             </div>
 
             <div class="form-group">
-                <label for="rollNo">Roll No.:</label>
+                <label for="rollNo">Roll Number:</label>
                 <input type="number" id="rollNo" placeholder="Enter your roll number" required>
             </div>
 
             <div class="form-group">
                 <label for="password">Password:</label>
-                <input type="password" id="password" placeholder="Enter your password" required>
+                <input type="password" id="password" placeholder="Enter password (e.g. Pass@123)" required>
+                <small style="display:block; color:#6B7280; font-size:11px; margin-top:4px;">Must contain letters, numbers & special character</small>
             </div>
 
-            <button type="submit">Login</button>
+            <button type="submit" id="loginSubmitBtn">Sign In to Portal</button>
+
+            <p class="switch-prompt">
+                New student? <a id="linkToRegister">Create an account here</a>
+            </p>
         </form>
 
-        <p class="login-note">Use your college roll number and password to continue.</p>
+        <!-- 2. REGISTRATION FORM (Initially Hidden) -->
+        <form id="studentRegisterForm" style="display: none;">
+            <div class="form-group">
+                <label for="regName">Full Name:</label>
+                <input type="text" id="regName" placeholder="e.g. Suraj" required>
+            </div>
+
+            <!-- Course / Degree and Branch -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="regCourse">Course / Degree:</label>
+                    <select id="regCourse" required>
+                        <option value="B.Tech" selected>B.Tech</option>
+                        <option value="BCA">BCA</option>
+                        <option value="MCA">MCA</option>
+                        <option value="M.Tech">M.Tech</option>
+                        <option value="B.Sc (CS/IT)">B.Sc (CS/IT)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="regBranch">Branch / Stream:</label>
+                    <select id="regBranch" required>
+                        <option value="CSE" selected>CSE</option>
+                        <option value="IT">IT</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EEE">EEE</option>
+                        <option value="MECH">MECH</option>
+                        <option value="CIVIL">CIVIL</option>
+                        <option value="General">Computer Applications / General</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="regRollNo">Roll No / Enrollment:</label>
+                <input type="number" id="regRollNo" placeholder="e.g. 2415001243" required>
+            </div>
+
+            <div class="form-group">
+                <label for="regEmail">College Email:</label>
+                <input type="email" id="regEmail" placeholder="e.g. student@college.edu" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="regCpi">Current CGPA:</label>
+                    <input type="number" id="regCpi" step="0.1" min="0" max="10" placeholder="e.g. 8.2" required>
+                </div>
+                <div class="form-group">
+                    <label for="regBacklogs">Active Backlogs:</label>
+                    <input type="number" id="regBacklogs" min="0" value="0" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="regPassword">Set Password:</label>
+                <input type="password" id="regPassword" placeholder="Min 8 chars (e.g. Student@123)" required>
+                <small style="display:block; color:#6B7280; font-size:11px; margin-top:4px;">At least 8 chars with letter, digit & special char</small>
+            </div>
+
+            <div class="form-group">
+                <label for="regConfirmPassword">Confirm Password:</label>
+                <input type="password" id="regConfirmPassword" placeholder="Re-enter password" required>
+            </div>
+
+            <button type="submit" id="registerSubmitBtn">Create Account & Sign In</button>
+
+            <p class="switch-prompt">
+                Already registered? <a id="linkToLogin">Sign in here</a>
+            </p>
+        </form>
 
         <p class="admin-login-link">
-            Staff/Admin?
-            <a href="admin-login.html">Login here</a>
+            Staff / Placement Officer?
+            <a href="../admin/admin-login.html">Admin Login here</a>
         </p>
+
+        <div style="text-align: center; margin-top: 14px;">
+            <a href="../index.html" class="back-home">← Back to Portal Home</a>
+        </div>
     </div>
+
+    <!-- Centralized API and Auth Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
 </body>
 </html>

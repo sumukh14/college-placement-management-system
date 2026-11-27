@@ -453,3 +453,26 @@ a {
     padding: 18px;
   }
 }
+
+
+/* ================= Company Status Badges ================= */
+.badge.open,
+.badge.active {
+  background: #10B981 !important;
+  color: #FFFFFF !important;
+}
+
+.badge.upcoming {
+  background: #3B82F6 !important;
+  color: #FFFFFF !important;
+}
+
+.badge.completed {
+  background: #64748B !important;
+  color: #FFFFFF !important;
+}
+
+.badge.interview {
+  background: #8B5CF6 !important;
+  color: #FFFFFF !important;
+}

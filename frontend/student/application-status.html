@@ -3,197 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Application Status</title>
-    
+    <title>Application Status | CampusConnect</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/f1-style.css">
+    <style>
+        .withdraw-btn {
+            background: #FEE2E2;
+            color: #DC2626;
+            border: 1px solid #FCA5A5;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: auto;
+        }
+        .withdraw-btn:hover {
+            background: #DC2626;
+            color: #FFFFFF;
+        }
+    </style>
 </head>
 
 <body>
+    <header class="topbar">
+        <a class="brand" href="dashboard.html"><span class="brand-mark">CC</span> CampusConnect</a>
+        <nav aria-label="Main navigation">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">My Profile</a>
+            <a href="placement-drives.html">Placement Drives</a>
+            <a href="interviews.html">Interviews</a>
+            <a class="active" href="application-status.html">Application Status</a>
+            <a href="resume.html">Resume</a>
+            <a href="../index.html">Logout</a>
+        </nav>
+        <div class="user-chip"><span class="avatar">SK</span><span>Sumit Sharma</span></div>
+    </header>
 
-<div class="page-container">
+    <div class="page-container">
 
-    <!-- Page Header -->
-    <div class="page-header">
-
-        <div>
-            <h1>Application Status</h1>
-            <p>Track your placement applications</p>
-        </div>
-
-        <div class="page-label">
-            STUDENT
-        </div>
-
-    </div>
-
-
-    <!-- Student Info -->
-    <div class="student-info card">
-
-        <div class="avatar">
-            SK
-        </div>
-
-        <div>
-            <h2>Sumit Kumar</h2>
-            <p>Roll No: 2023CSE101 | CSE</p>
-        </div>
-
-    </div>
-
-
-    <!-- Application Summary -->
-
-    <div class="summary-grid">
-
-        <div class="summary-card card">
-            <span>Total Applications</span>
-            <strong>5</strong>
-        </div>
-
-        <div class="summary-card card">
-            <span>Shortlisted</span>
-            <strong class="yellow-text">2</strong>
-        </div>
-
-        <div class="summary-card card">
-            <span>Interviews</span>
-            <strong class="purple-text">1</strong>
-        </div>
-
-        <div class="summary-card card">
-            <span>Selected</span>
-            <strong class="green-text">1</strong>
-        </div>
-
-    </div>
-
-
-    <!-- Application Table -->
-
-    <div class="card table-card">
-
-        <div class="section-heading">
-
+        <!-- Page Header -->
+        <div class="page-header">
             <div>
-                <h2>My Applications</h2>
-                <p>Company-wise application status</p>
+                <h1>Application Status</h1>
+                <p>Track your placement applications and recruitment progress in real time.</p>
+            </div>
+            <div class="page-label">
+                STUDENT
+            </div>
+        </div>
+
+        <!-- Student Info -->
+        <div class="student-info card">
+            <div class="avatar">
+                SK
+            </div>
+            <div>
+                <h2>Sumit Kumar</h2>
+                <p>Roll No: 2023CSE101 | CSE</p>
+            </div>
+        </div>
+
+        <!-- Application Summary Metrics -->
+        <div class="summary-grid">
+            <div class="summary-card card">
+                <span>Total Applications</span>
+                <strong>5</strong>
             </div>
 
+            <div class="summary-card card">
+                <span>Shortlisted</span>
+                <strong class="yellow-text">2</strong>
+            </div>
+
+            <div class="summary-card card">
+                <span>Interviews</span>
+                <strong class="purple-text">1</strong>
+            </div>
+
+            <div class="summary-card card">
+                <span>Selected</span>
+                <strong class="green-text">1</strong>
+            </div>
         </div>
 
+        <!-- Application Table -->
+        <div class="card table-card">
+            <div class="section-heading">
+                <div>
+                    <h2>My Applications</h2>
+                    <p>Company-wise application status synced with REST API</p>
+                </div>
+            </div>
 
-        <div class="table-wrapper">
-
-            <table>
-
-                <thead>
-
-                <tr>
-                    <th>Company Name</th>
-                    <th>Applied Date</th>
-                    <th>Status</th>
-                </tr>
-
-                </thead>
-
-                <tbody>
-
-                <tr>
-                    <td>
-                        <strong>TCS</strong>
-                    </td>
-
-                    <td>
-                        10 Sept 2026
-                    </td>
-
-                    <td>
-                            <span class="status applied">
-                                Applied
-                            </span>
-                    </td>
-                </tr>
-
-
-                <tr>
-                    <td>
-                        <strong>Infosys</strong>
-                    </td>
-
-                    <td>
-                        12 Sept 2026
-                    </td>
-
-                    <td>
-                            <span class="status shortlisted">
-                                Shortlisted
-                            </span>
-                    </td>
-                </tr>
-
-
-                <tr>
-                    <td>
-                        <strong>Wipro</strong>
-                    </td>
-
-                    <td>
-                        15 Sept 2026
-                    </td>
-
-                    <td>
-                            <span class="status interview">
-                                Interview
-                            </span>
-                    </td>
-                </tr>
-
-
-                <tr>
-                    <td>
-                        <strong>Accenture</strong>
-                    </td>
-
-                    <td>
-                        18 Sept 2026
-                    </td>
-
-                    <td>
-                            <span class="status selected">
-                                Selected
-                            </span>
-                    </td>
-                </tr>
-
-
-                <tr>
-                    <td>
-                        <strong>HCL Technologies</strong>
-                    </td>
-
-                    <td>
-                        20 Sept 2026
-                    </td>
-
-                    <td>
-                            <span class="status rejected">
-                                Rejected
-                            </span>
-                    </td>
-                </tr>
-
-                </tbody>
-
-            </table>
-
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Company Name</th>
+                            <th>Applied Date</th>
+                            <th>Status</th>
+                            <th style="text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Dynamically populated by status.js -->
+                        <tr>
+                            <td><strong>TCS</strong></td>
+                            <td>10 Sept 2026</td>
+                            <td><span class="status applied">Applied</span></td>
+                            <td style="text-align: right;"><button type="button" class="withdraw-btn">Withdraw</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
     </div>
 
-</div>
-
+    <!-- JavaScript Stack -->
+    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/status.js"></script>
 </body>
+</html>

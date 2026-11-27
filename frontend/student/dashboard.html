@@ -9,16 +9,19 @@
     <link rel="stylesheet" href="../css/f1-style.css">
 </head>
 <body>
-    <nav>
-        <div class="logo">College Placement Portal</div>
-        <div class="nav-links">
-            <a href="dashboard.html" class="active">Dashboard</a>
-            <a href="#">Profile</a>
-            <a href="#">Placement Drives</a>
-            <a href="#">Application Status</a>
-            <a href="login.html">Logout</a>
-        </div>
-    </nav>
+    <header class="topbar">
+        <a class="brand" href="dashboard.html"><span class="brand-mark">CC</span> CampusConnect</a>
+        <nav aria-label="Main navigation">
+            <a class="active" href="dashboard.html">Dashboard</a>
+            <a href="profile.html">My Profile</a>
+            <a href="placement-drives.html">Placement Drives</a>
+            <a href="interviews.html">Interviews</a>
+            <a href="application-status.html">Application Status</a>
+            <a href="resume.html">Resume</a>
+            <a href="../index.html">Logout</a>
+        </nav>
+        <div class="user-chip"><span class="avatar">SK</span><span>Sumit Sharma</span></div>
+    </header>
 
     <main>
         <section class="welcome">
@@ -83,22 +86,28 @@
         <section class="quick-links">
             <h2>Quick Links</h2>
             <div class="quick-links-container">
-                <a href="#" class="quick-link">
+                <a href="profile.html" class="quick-link">
                     <h3>My Profile</h3>
                     <p>View and update Profile</p>
                 </a>
 
-                <a href="#" class="quick-link">
+                <a href="placement-drives.html" class="quick-link">
                     <h3>Placement Drives</h3>
                     <p>Explore available drives</p>
                 </a>
 
-                <a href="#" class="quick-link">
+                <a href="application-status.html" class="quick-link">
                     <h3>Application Status</h3>
                     <p>Track submitted applications</p>
                 </a>
             </div>
         </section>
     </main>
+
+    <!-- JavaScript Stack -->
+    <script src="../js/data.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script>
 </body>
 </html>
