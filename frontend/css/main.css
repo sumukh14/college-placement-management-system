@@ -36,28 +36,44 @@
   padding: 0;
   box-sizing: border-box;
 }
-
 body {
   font-family: var(--font-body);
   background-color: var(--bg-color);
   color: var(--text-color);
 }
 
+<<<<<<< HEAD
 /* ================= Modern Topbar (Profile Reference) ================= */
+=======
+main,
+.page-container {
+  margin-top: 50px !important;
+}
+
+>>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 .topbar {
   height: 76px;
   min-height: 76px;
   background: #ffffff;
   border-bottom: 1px solid var(--line);
+<<<<<<< HEAD
   display: flex !important;
+=======
+  display: flex;
+>>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   align-items: center;
   justify-content: space-between;
   padding: 0 6.5%;
   gap: 24px;
+<<<<<<< HEAD
   position: relative;
   z-index: 100;
   width: 100%;
   box-sizing: border-box;
+=======
+  z-index: 1000;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+>>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 }
 
 .topbar .brand {
@@ -65,6 +81,7 @@ body {
   align-items: center;
   gap: 10px;
   font-family: var(--font-display);
+<<<<<<< HEAD
   font-weight: 800;
   font-size: 19px;
   color: var(--ink);
@@ -73,15 +90,31 @@ body {
 }
 
 .brand-mark {
+=======
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-mark,
+.topbar .brand-mark {
+>>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   display: grid;
   place-items: center;
   width: 37px;
   height: 37px;
+<<<<<<< HEAD
   background: linear-gradient(135deg, var(--blue), var(--teal));
+=======
+  background: linear-gradient(135deg, #315be8, #18b8b0);
+>>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   border-radius: 12px;
   color: #ffffff;
   font-size: 12px;
   font-weight: 800;
+<<<<<<< HEAD
   flex-shrink: 0;
 }
 
@@ -113,6 +146,95 @@ body {
 
 .topbar nav a {
   padding: 10px 14px;
+=======
+  letter-spacing: 0.5px;
+}
+
+.brand-mark.admin-mark,
+.topbar .brand-mark.admin-mark {
+  background: linear-gradient(135deg, #1F3B5C, #D4A017);
+}
+
+.badge-role,
+.topbar .badge-role {
+  font-size: 11px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #475569;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Login Page Branding */
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.login-brand .brand-mark {
+  width: 48px;
+  height: 48px;
+  font-size: 16px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(49, 91, 232, 0.22);
+}
+
+.login-brand .brand-mark.admin-mark {
+  box-shadow: 0 4px 12px rgba(31, 59, 92, 0.22);
+}
+
+.login-brand h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-brand p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.back-home {
+  display: inline-block;
+  margin-top: 15px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.back-home:hover {
+  color: var(--blue);
+}
+
+.topbar nav {
+  background: transparent !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  gap: 8px;
+  align-items: center;
+}
+
+.topbar nav a {
+  padding: 11px 15px;
+>>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   border-radius: 10px;
   text-decoration: none;
   color: #68758a;
@@ -120,6 +242,7 @@ body {
   font-size: 14px;
   transition: all 0.2s ease;
   white-space: nowrap;
+<<<<<<< HEAD
   display: inline-block;
   border-bottom: none !important;
 }
@@ -128,6 +251,16 @@ body {
 .topbar nav a.active {
   background: #eef2ff !important;
   color: var(--blue) !important;
+=======
+}
+
+.topbar nav a:hover,
+.topbar nav a.active,
+.topbar nav .active {
+  background: #eef2ff;
+  color: var(--blue);
+  font-weight: 700;
+>>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 }
 
 .topbar .user-chip {
@@ -137,14 +270,23 @@ body {
   font-size: 13px;
   font-weight: 700;
   color: var(--ink);
+<<<<<<< HEAD
   flex-shrink: 0;
+=======
+  white-space: nowrap;
+>>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 }
 
 .topbar .avatar {
   display: grid;
   place-items: center;
+<<<<<<< HEAD
   width: 36px;
   height: 36px;
+=======
+  width: 34px;
+  height: 34px;
+>>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   border-radius: 50%;
   background: #dff5f3;
   color: #087e7a;
@@ -153,6 +295,7 @@ body {
 }
 
 .topbar .avatar.admin-avatar {
+<<<<<<< HEAD
   background: #E0E7FF;
   color: #3730A3;
 }
@@ -223,6 +366,35 @@ body {
   .topbar nav {
     order: 3;
     width: 100% !important;
+=======
+  background: #fef3c7;
+  color: #b45309;
+}
+
+
+@media (max-width: 992px) {
+  .topbar {
+    padding: 10px 3%;
+  }
+  .topbar nav {
+    gap: 2px;
+  }
+  .topbar nav a {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 820px) {
+  .topbar {
+    min-height: 70px;
+    flex-wrap: wrap;
+    padding: 12px 4%;
+  }
+  .topbar nav {
+    order: 3;
+    width: 100%;
+>>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
     overflow-x: auto;
     padding-bottom: 4px;
   }
@@ -231,7 +403,10 @@ body {
   }
 }
 
+<<<<<<< HEAD
 /* Legacy Navbar Fallback */
+=======
+>>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 .navbar {
   background-color: var(--primary-color);
   color: white;
