@@ -268,6 +268,25 @@ function addCompany(newCompany) {
   return list;
 }
 
+function updateCompany(updatedCompany) {
+  let list = getCompanies();
+  const idx = list.findIndex(c => String(c.id) === String(updatedCompany.id));
+  if (idx !== -1) {
+    list[idx] = Object.assign({}, list[idx], updatedCompany);
+  } else {
+    list.push(updatedCompany);
+  }
+  saveCompanies(list);
+  return list;
+}
+
+function deleteCompany(companyId) {
+  let list = getCompanies();
+  list = list.filter(c => String(c.id) !== String(companyId));
+  saveCompanies(list);
+  return list;
+}
+
 function getApplications() {
   return JSON.parse(localStorage.getItem("cc_applications")) || DEFAULT_APPLICATIONS;
 }

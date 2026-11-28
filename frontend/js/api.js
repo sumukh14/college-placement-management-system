@@ -79,6 +79,53 @@ async function apiAddCompany(newCompany) {
   return newCompany;
 }
 
+/**
+ * Update an existing company (Admin)
+ */
+async function apiUpdateCompany(updatedCompany) {
+  if (typeof updateCompany === "function") {
+    updateCompany(updatedCompany);
+  }
+
+  const online = await checkServerStatus();
+  if (online) {
+    try {
+      const res = await fetch(`${API_CONFIG.BASE_URL}/companies/${updatedCompany.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedCompany)
+      });
+      if (res.ok) {
+        return await res.json();
+      }
+    } catch (err) {
+      console.warn("Could not update company on JSON server:", err);
+    }
+  }
+  return updatedCompany;
+}
+
+/**
+ * Delete a company drive (Admin)
+ */
+async function apiDeleteCompany(companyId) {
+  if (typeof deleteCompany === "function") {
+    deleteCompany(companyId);
+  }
+
+  const online = await checkServerStatus();
+  if (online) {
+    try {
+      await fetch(`${API_CONFIG.BASE_URL}/companies/${companyId}`, {
+        method: "DELETE"
+      });
+    } catch (err) {
+      console.warn("Could not delete company on JSON server:", err);
+    }
+  }
+  return true;
+}
+
 /* ================= 2. APPLICATIONS API ================= */
 
 /**
@@ -244,6 +291,8 @@ async function apiAuthenticateStudent(identifier, password) {
 // Export / Attach to window
 window.apiGetCompanies = apiGetCompanies;
 window.apiAddCompany = apiAddCompany;
+window.apiUpdateCompany = apiUpdateCompany;
+window.apiDeleteCompany = apiDeleteCompany;
 window.apiGetApplications = apiGetApplications;
 window.apiSubmitApplication = apiSubmitApplication;
 window.apiWithdrawApplication = apiWithdrawApplication;

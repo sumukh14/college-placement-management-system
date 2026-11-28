@@ -278,7 +278,7 @@ function handleStudentRegisterForm() {
 
 /* ================= 3. Admin Login Form Validation ================= */
 function handleAdminLoginForm() {
-  const form = document.querySelector('form[action="admin-dashboard.html"]');
+  const form = document.getElementById("adminLoginForm") || document.querySelector('form[action="admin-dashboard.html"]');
   const staffInput = document.getElementById("staffId");
   const passInput = document.getElementById("adminPassword");
 
@@ -298,12 +298,14 @@ function handleAdminLoginForm() {
     const staffId = staffInput.value.trim();
     const pass = passInput ? passInput.value.trim() : "";
 
-    if (staffId.length < 4) {
-      showError(errorMsg, "⚠️ Please enter a valid Staff ID or Email.");
+    // 1. Strict Email Domain Check
+    if (!isValidEmail(staffId)) {
+      showError(errorMsg, "⚠️ Please enter a valid email address with a domain (e.g. admin@gmail.com, placement@college.edu). Random text without domain is not allowed.");
       staffInput.focus();
       return;
     }
 
+    // 2. Strong Password Validator
     const passCheck = checkPasswordPattern(pass);
     if (!passCheck.valid) {
       showError(errorMsg, passCheck.message);
@@ -311,9 +313,12 @@ function handleAdminLoginForm() {
       return;
     }
 
+    errorMsg.style.display = "none";
+
     localStorage.setItem("currentUser", JSON.stringify({
       role: "admin",
       name: "Admin Officer",
+      email: staffId,
       staffId: staffId
     }));
 

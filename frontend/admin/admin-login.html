@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="../css/f1-style.css">
     <script src="../js/data.js"></script>
     <script src="../js/auth.js"></script>
-    
 </head>
 <body>
     <div class="container">
@@ -19,12 +18,11 @@
             <p>Staff & Placement Officer Login</p>
         </div>
 
-        <form action="admin-dashboard.html">
+        <form id="adminLoginForm" action="admin-dashboard.html">
             <div class="form-group">
                 <label for="staffId">Email:</label>
-                <input type="email" placeholder="Enter your email"
-                        pattern=`^[A-Za-z0-9._%+-]+@(gmail\.com|yahoo\.com|outlook\.com|hotmail\.com)$`
-                        title="Please enter a valid Gmail, Yahoo, Outlook or Hotmail address"
+                <input type="email" id="staffId" name="staffId" placeholder="e.g. admin@gmail.com or placement@college.edu"
+                        title="Please enter a valid email address with a domain extension (e.g. admin@gmail.com)"
                         required>
             </div>
 
@@ -33,6 +31,8 @@
                 <input type="password" id="adminPassword" placeholder="Min 8 chars (e.g. Admin@123)" required>
                 <small style="display:block; color:#6B7280; font-size:11px; margin-top:4px;">Must contain letters, numbers & special character</small>
             </div>
+
+            <p id="adminLoginError" class="auth-msg error" style="display: none;"></p>
 
             <button type="submit">Login</button>
         </form>
@@ -48,6 +48,5 @@
             <a href="../index.html" class="back-home">← Back to Portal Home</a>
         </div>
     </div>
-    <script src="../js/auth.js"></script>
 </body>
 </html>
