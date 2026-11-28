@@ -103,10 +103,9 @@ async function apiGetApplications(rollNo = null) {
   }
 
   if (!apps || apps.length === 0) {
-    apps = getApplications();
-    if (rollNo) {
-      apps = apps.filter(a => String(a.rollNo) === String(rollNo));
-    }
+    const allApps = getApplications();
+    const userApps = rollNo ? allApps.filter(a => String(a.rollNo) === String(rollNo)) : [];
+    apps = userApps.length > 0 ? userApps : allApps;
   }
 
   return apps;

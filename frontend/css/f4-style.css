@@ -473,9 +473,20 @@ a {
   .quick-card {
     padding: 18px;
   }
-<<<<<<< HEAD
-}
 
+  .company-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .company-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    grid-column: auto;
+  }
+}
 
 /* ================= Company Status Badges ================= */
 .badge.open,
@@ -497,22 +508,6 @@ a {
 .badge.interview {
   background: #8B5CF6 !important;
   color: #FFFFFF !important;
-}
-=======
-
-  .company-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .company-form {
-    grid-template-columns: 1fr;
-  }
-
-  .form-actions {
-    grid-column: auto;
-  }
-
 }
 
 
@@ -605,4 +600,3 @@ a {
     gap: 10px;
     margin-top: 5px;
 }
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218

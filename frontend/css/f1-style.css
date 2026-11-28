@@ -553,8 +553,6 @@ tbody td strong {
         padding: 15px;
     }
 }
-<<<<<<< HEAD
-=======
 .calendar-day-link {
   text-decoration: none;
 }
@@ -580,5 +578,4 @@ tbody td strong {
 #day20:has(~ #day24:target) {
   display: none;
 }
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 
