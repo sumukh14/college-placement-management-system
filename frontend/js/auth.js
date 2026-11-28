@@ -77,11 +77,20 @@ function handleStudentLoginForm() {
     const roll = rollInput.value.trim();
     const pass = passInput ? passInput.value.trim() : "";
 
-    // 1. Validation: 6 to 12 digits for Roll Number
-    if (!/^\d{6,12}$/.test(roll)) {
-      showAuthAlert(alertBox, "⚠️ Roll Number must be between 6 and 12 digits.", "error");
-      rollInput.focus();
-      return;
+    // 1. Validation: Either valid email OR 6-12 digit roll number
+    const isEmail = roll.includes("@");
+    if (isEmail) {
+      if (!isValidEmail(roll)) {
+        showAuthAlert(alertBox, "⚠️ Please enter a valid email address with domain (e.g. name@gmail.com or name@college.edu).", "error");
+        rollInput.focus();
+        return;
+      }
+    } else {
+      if (!/^\d{6,12}$/.test(roll)) {
+        showAuthAlert(alertBox, "⚠️ Please enter a valid 6–12 digit Roll Number or Email address.", "error");
+        rollInput.focus();
+        return;
+      }
     }
 
     // 2. Validation: Letters only for name if provided
@@ -186,9 +195,9 @@ function handleStudentRegisterForm() {
       return;
     }
 
-    // 3. Email Check
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      showAuthAlert(alertBox, "⚠️ Please enter a valid college email address.", "error");
+    // 3. Email Check (Strict domain check: requires @ and valid domain extension e.g. @gmail.com or @college.edu)
+    if (!isValidEmail(email)) {
+      showAuthAlert(alertBox, "⚠️ Please enter a valid email address with a domain (e.g. name@gmail.com or student@college.edu). Random text after @ is not allowed.", "error");
       document.getElementById("regEmail").focus();
       return;
     }
@@ -327,6 +336,14 @@ function checkPasswordPattern(pass) {
     return { valid: false, message: "⚠️ Password must contain at least one special character (e.g. @, #, $, !, %)." };
   }
   return { valid: true };
+}
+
+// Strict Email Validator (e.g. name@gmail.com, student@college.edu, user@gla.ac.in)
+function isValidEmail(email) {
+  if (!email || typeof email !== "string") return false;
+  const clean = email.trim();
+  const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  return regex.test(clean);
 }
 
 function showAuthAlert(elem, text, type) {

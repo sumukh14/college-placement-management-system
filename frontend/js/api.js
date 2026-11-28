@@ -197,11 +197,16 @@ async function apiRegisterStudent(studentData) {
 /**
  * Verify student credentials on login
  */
-async function apiAuthenticateStudent(rollNo, password) {
+async function apiAuthenticateStudent(identifier, password) {
   const online = await checkServerStatus();
+  const isEmail = String(identifier).includes("@");
+
   if (online) {
     try {
-      const res = await fetch(`${API_CONFIG.BASE_URL}/students?rollNo=${encodeURIComponent(rollNo)}`);
+      const url = isEmail
+        ? `${API_CONFIG.BASE_URL}/students?email=${encodeURIComponent(identifier)}`
+        : `${API_CONFIG.BASE_URL}/students?rollNo=${encodeURIComponent(identifier)}`;
+      const res = await fetch(url);
       if (res.ok) {
         const matchingStudents = await res.json();
         if (matchingStudents.length > 0) {
@@ -220,7 +225,10 @@ async function apiAuthenticateStudent(rollNo, password) {
 
   // Fallback check in local registered students list
   const localStudents = JSON.parse(localStorage.getItem("cc_students_list")) || [];
-  const found = localStudents.find(s => String(s.rollNo) === String(rollNo));
+  const found = localStudents.find(s => 
+    String(s.rollNo) === String(identifier) || 
+    (s.email && s.email.toLowerCase() === String(identifier).toLowerCase())
+  );
   if (found) {
     if (found.password === password) {
       return { success: true, user: found };
