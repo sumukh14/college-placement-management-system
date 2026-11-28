@@ -1,11 +1,8 @@
-<<<<<<< HEAD
 /**
  * CampusConnect - Centralized Data Store (data.js)
  * Single source of truth for all companies, applications, and student profiles.
  * Updated with standardized company badges and BCA/MCA eligibility!
  */
-=======
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 
 const DEFAULT_COMPANIES = [
   {
@@ -17,21 +14,13 @@ const DEFAULT_COMPANIES = [
     minCpi: 6.0,
     backlogs: "No active backlogs",
     maxBacklogs: 0,
-<<<<<<< HEAD
     branches: ["CSE", "IT", "ECE", "EEE", "BCA", "MCA"],
-=======
-    branches: ["CSE", "IT", "ECE", "EEE"],
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
     driveDate: "15 Oct 2026",
     statusBadge: "Applications Open",
     badgeClass: "open",
     logoText: "in",
-<<<<<<< HEAD
     logoClass: "infosys",
     openings: 120
-=======
-    logoClass: "infosys"
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   },
   {
     id: "tcs",
@@ -42,21 +31,13 @@ const DEFAULT_COMPANIES = [
     minCpi: 6.0,
     backlogs: "No active backlogs",
     maxBacklogs: 0,
-<<<<<<< HEAD
     branches: ["CSE", "IT", "ECE", "EEE", "BCA", "MCA"],
-=======
-    branches: ["CSE", "IT", "ECE", "EEE"],
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
     driveDate: "22 Oct 2026",
     statusBadge: "Applications Open",
     badgeClass: "open",
     logoText: "T",
-<<<<<<< HEAD
     logoClass: "tcs",
     openings: 150
-=======
-    logoClass: "tcs"
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   },
   {
     id: "accenture",
@@ -67,21 +48,13 @@ const DEFAULT_COMPANIES = [
     minCpi: 7.0,
     backlogs: "No active backlogs",
     maxBacklogs: 0,
-<<<<<<< HEAD
     branches: ["CSE", "IT", "ECE", "BCA", "MCA"],
-=======
-    branches: ["CSE", "IT", "ECE"],
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
     driveDate: "29 Oct 2026",
     statusBadge: "Completed",
     badgeClass: "completed",
     logoText: "A",
-<<<<<<< HEAD
     logoClass: "accenture",
     openings: 80
-=======
-    logoClass: "accenture"
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   },
   {
     id: "capgemini",
@@ -92,21 +65,13 @@ const DEFAULT_COMPANIES = [
     minCpi: 6.0,
     backlogs: "No active backlogs",
     maxBacklogs: 0,
-<<<<<<< HEAD
     branches: ["CSE", "IT", "ECE", "EEE", "BCA", "MCA"],
-=======
-    branches: ["CSE", "IT", "ECE", "EEE"],
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
     driveDate: "05 Nov 2026",
     statusBadge: "Upcoming",
     badgeClass: "upcoming",
     logoText: "C",
-<<<<<<< HEAD
     logoClass: "capgemini",
     openings: 95
-=======
-    logoClass: "capgemini"
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   },
   {
     id: "deloitte",
@@ -117,21 +82,13 @@ const DEFAULT_COMPANIES = [
     minCpi: 7.0,
     backlogs: "No active backlogs",
     maxBacklogs: 0,
-<<<<<<< HEAD
     branches: ["CSE", "IT", "ECE", "BCA", "MCA"],
-=======
-    branches: ["CSE", "IT", "ECE"],
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
     driveDate: "12 Nov 2026",
     statusBadge: "Upcoming",
     badgeClass: "upcoming",
     logoText: "D",
-<<<<<<< HEAD
     logoClass: "deloitte",
     openings: 45
-=======
-    logoClass: "deloitte"
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   },
   {
     id: "goldman-sachs",
@@ -147,12 +104,8 @@ const DEFAULT_COMPANIES = [
     statusBadge: "Upcoming",
     badgeClass: "upcoming",
     logoText: "GS",
-<<<<<<< HEAD
     logoClass: "goldman",
     openings: 20
-=======
-    logoClass: "goldman"
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   },
   {
     id: "thales",
@@ -168,12 +121,8 @@ const DEFAULT_COMPANIES = [
     statusBadge: "Upcoming",
     badgeClass: "upcoming",
     logoText: "TH",
-<<<<<<< HEAD
     logoClass: "thales",
     openings: 30
-=======
-    logoClass: "thales"
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   },
   {
     id: "cisco",
@@ -189,12 +138,8 @@ const DEFAULT_COMPANIES = [
     statusBadge: "Upcoming",
     badgeClass: "upcoming",
     logoText: "CS",
-<<<<<<< HEAD
     logoClass: "cisco",
     openings: 25
-=======
-    logoClass: "cisco"
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   },
   {
     id: "wipro",
@@ -205,7 +150,6 @@ const DEFAULT_COMPANIES = [
     minCpi: 6.0,
     backlogs: "No active backlogs",
     maxBacklogs: 0,
-<<<<<<< HEAD
     branches: ["CSE", "IT", "ECE", "EEE", "BCA", "MCA"],
     driveDate: "10 Dec 2026",
     statusBadge: "Applications Open",
@@ -213,14 +157,6 @@ const DEFAULT_COMPANIES = [
     logoText: "W",
     logoClass: "wipro",
     openings: 110
-=======
-    branches: ["CSE", "IT", "ECE", "EEE"],
-    driveDate: "10 Dec 2026",
-    statusBadge: "Interview in Progress",
-    badgeClass: "interview",
-    logoText: "W",
-    logoClass: "wipro"
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   },
   {
     id: "cognizant",
@@ -231,21 +167,13 @@ const DEFAULT_COMPANIES = [
     minCpi: 6.0,
     backlogs: "No active backlogs",
     maxBacklogs: 0,
-<<<<<<< HEAD
     branches: ["CSE", "IT", "ECE", "BCA", "MCA"],
-=======
-    branches: ["CSE", "IT", "ECE"],
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
     driveDate: "17 Dec 2026",
     statusBadge: "Upcoming",
     badgeClass: "upcoming",
     logoText: "CG",
-<<<<<<< HEAD
     logoClass: "cognizant",
     openings: 100
-=======
-    logoClass: "cognizant"
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   },
   {
     id: "hcltech",
@@ -256,21 +184,13 @@ const DEFAULT_COMPANIES = [
     minCpi: 6.0,
     backlogs: "No active backlogs",
     maxBacklogs: 0,
-<<<<<<< HEAD
     branches: ["CSE", "IT", "ECE", "EEE", "BCA", "MCA"],
-=======
-    branches: ["CSE", "IT", "ECE", "EEE"],
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
     driveDate: "07 Jan 2027",
     statusBadge: "Completed",
     badgeClass: "completed",
     logoText: "H",
-<<<<<<< HEAD
     logoClass: "hcl",
     openings: 85
-=======
-    logoClass: "hcl"
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   },
   {
     id: "ibm",
@@ -281,38 +201,22 @@ const DEFAULT_COMPANIES = [
     minCpi: 6.5,
     backlogs: "No active backlogs",
     maxBacklogs: 0,
-<<<<<<< HEAD
     branches: ["CSE", "IT", "ECE", "BCA", "MCA"],
-=======
-    branches: ["CSE", "IT", "ECE"],
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
     driveDate: "14 Jan 2027",
     statusBadge: "Upcoming",
     badgeClass: "upcoming",
     logoText: "IBM",
-<<<<<<< HEAD
     logoClass: "ibm",
     openings: 60
-=======
-    logoClass: "ibm"
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   }
 ];
 
 const DEFAULT_APPLICATIONS = [
-<<<<<<< HEAD
   { id: "app-1", companyName: "Infosys", role: "Systems Engineer", appliedDate: "15 Sep 2026", status: "Shortlisted" },
   { id: "app-2", companyName: "Tata Consultancy Services", role: "Assistant System Engineer", appliedDate: "18 Sep 2026", status: "Interview" },
   { id: "app-3", companyName: "Wipro", role: "Project Engineer", appliedDate: "20 Sep 2026", status: "Selected" },
   { id: "app-4", companyName: "Cognizant", role: "Programmer Analyst", appliedDate: "22 Sep 2026", status: "Applied" },
   { id: "app-5", companyName: "Accenture", role: "Associate Software Engineer", appliedDate: "25 Sep 2026", status: "Rejected" }
-=======
-  { id: "app-1", companyName: "Infosys", appliedDate: "15 Sep 2026", status: "Shortlisted" },
-  { id: "app-2", companyName: "Tata Consultancy Services", appliedDate: "18 Sep 2026", status: "Interview" },
-  { id: "app-3", companyName: "Wipro", appliedDate: "20 Sep 2026", status: "Selected" },
-  { id: "app-4", companyName: "Cognizant", appliedDate: "22 Sep 2026", status: "Applied" },
-  { id: "app-5", companyName: "Accenture", appliedDate: "25 Sep 2026", status: "Rejected" }
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 ];
 
 const DEFAULT_STUDENT = {
@@ -321,21 +225,12 @@ const DEFAULT_STUDENT = {
   email: "sumit.student@example.com",
   degree: "B.Tech",
   branch: "CSE",
-<<<<<<< HEAD
   cpi: 7.8,
   backlogs: 0
 };
 
 // Data Version check - ensures latest 12 companies load into localStorage
 const DATA_VERSION = "5.0";
-=======
-  cpi: 7.6,
-  backlogs: 0
-};
-
-// Version control to ensure the 12 companies refresh in localStorage
-const DATA_VERSION = "2.0";
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 
 function initDataStore() {
   const currentVer = localStorage.getItem("cc_data_version");
@@ -353,10 +248,7 @@ function initDataStore() {
   }
 }
 
-<<<<<<< HEAD
 // Auto-run store initialization
-=======
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 initDataStore();
 
 /* ================= Storage Access Helpers ================= */
@@ -392,11 +284,7 @@ function saveStudentProfile(profile) {
   localStorage.setItem("cc_student_profile", JSON.stringify(profile));
 }
 
-<<<<<<< HEAD
 /* ================= Admin "Add Company" Form Handler ================= */
-=======
-/* ================= Admin "Add Company" Form Listener ================= */
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 document.addEventListener("DOMContentLoaded", function () {
   const addForm = document.querySelector(".company-form");
   if (!addForm) return;
@@ -429,11 +317,7 @@ document.addEventListener("DOMContentLoaded", function () {
       maxBacklogs: 0,
       branches: branchesInput
         ? branchesInput.value.split(",").map(b => b.trim().toUpperCase())
-<<<<<<< HEAD
         : ["CSE", "IT", "BCA", "MCA"],
-=======
-        : ["CSE", "IT"],
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
       driveDate: dateInput && dateInput.value ? dateInput.value : "TBD",
       statusBadge: "Upcoming",
       badgeClass: "upcoming",
@@ -444,12 +328,9 @@ document.addEventListener("DOMContentLoaded", function () {
     addCompany(companyObj);
     alert(`✓ "${companyObj.name}" added successfully to placement drives!`);
     addForm.reset();
-<<<<<<< HEAD
 
     if (typeof renderCompaniesList === "function") {
       renderCompaniesList();
     }
-=======
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   });
 });

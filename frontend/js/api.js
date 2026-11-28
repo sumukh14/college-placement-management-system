@@ -1,8 +1,4 @@
-/**
- * CampusConnect - REST API Client (api.js)
- * Connects Frontend with JSON-Server backend (http://localhost:3000).
- * Features intelligent auto-fallback to localStorage if json-server is not running!
- */
+
 
 const API_CONFIG = {
   BASE_URL: "http://localhost:3000",

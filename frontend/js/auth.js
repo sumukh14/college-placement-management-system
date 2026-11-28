@@ -1,26 +1,13 @@
-<<<<<<< HEAD
-/**
- * CampusConnect - Authentication & Global Dynamic User Sync (auth.js)
- * Updates user name, avatar initials, roll number, email, course, and CGPA across ALL pages:
- * Navbar, Profile page, Resume page, Application Status page, and Dashboard!
- * Now supporting Multi-Course Registration & Real-time 10th/12th/Skills syncing!
- */
 
 document.addEventListener("DOMContentLoaded", function () {
   setupAuthTabs();
   handleStudentLoginForm();
   handleStudentRegisterForm();
-=======
-
-document.addEventListener("DOMContentLoaded", function () {
-  handleStudentLoginForm();
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   handleAdminLoginForm();
   syncDynamicUser();
   setupLogout();
 });
 
-<<<<<<< HEAD
 /* ================= 0. Auth Tab Switcher (Login / Register) ================= */
 function setupAuthTabs() {
   const tabLogin = document.getElementById("tabLoginBtn");
@@ -93,49 +80,10 @@ function handleStudentLoginForm() {
     // 1. Validation: 6 to 12 digits for Roll Number
     if (!/^\d{6,12}$/.test(roll)) {
       showAuthAlert(alertBox, "⚠️ Roll Number must be between 6 and 12 digits.", "error");
-=======
-/* ================= 1. Student Login Form Validation ================= */
-function handleStudentLoginForm() {
-  const form = document.querySelector('form[action="dashboard.html"]') || document.querySelector("form");
-  const nameInput = document.getElementById("studentName");
-  const rollInput = document.getElementById("rollNo");
-  const passInput = document.getElementById("password");
-
-  if (!form || !nameInput || !rollInput) return;
-
-  // Error message placeholder
-  let errorMsg = document.getElementById("loginError");
-  if (!errorMsg) {
-    errorMsg = document.createElement("p");
-    errorMsg.id = "loginError";
-    errorMsg.style.cssText = "color: #EF4444; font-size: 13px; font-weight: 600; text-align: center; margin: 12px 0; display: none; background: #FEE2E2; padding: 8px 12px; border-radius: 6px;";
-    const submitBtn = form.querySelector('button[type="submit"]');
-    if (submitBtn) form.insertBefore(errorMsg, submitBtn);
-  }
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const name = nameInput.value.trim();
-    const roll = rollInput.value.trim();
-    const pass = passInput ? passInput.value.trim() : "";
-
-    // Validation: Letters and spaces only
-    const nameRegex = /^[a-zA-Z\s]+$/;
-    if (!nameRegex.test(name) || name.length < 2) {
-      showError(errorMsg, "⚠️ Name must contain letters only (minimum 2 characters).");
-      nameInput.focus();
-      return;
-    }
-
-    // Validation: 6 to 12 digits for Roll Number
-    if (!/^\d{6,12}$/.test(roll)) {
-      showError(errorMsg, "⚠️ Roll Number must be between 6 and 12 digits.");
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
       rollInput.focus();
       return;
     }
 
-<<<<<<< HEAD
     // 2. Validation: Letters only for name if provided
     if (name) {
       const nameRegex = /^[a-zA-Z\s]+$/;
@@ -150,17 +98,10 @@ function handleStudentLoginForm() {
     const passCheck = checkPasswordPattern(pass);
     if (!passCheck.valid) {
       showAuthAlert(alertBox, passCheck.message, "error");
-=======
-        // Validation: Strong Password Pattern (min 8 chars, letters, numbers, and special character)
-    const passCheck = checkPasswordPattern(pass);
-    if (!passCheck.valid) {
-      showError(errorMsg, passCheck.message);
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
       if (passInput) passInput.focus();
       return;
     }
 
-<<<<<<< HEAD
     // 4. API Authentication Verification against registered database
     if (typeof apiAuthenticateStudent === "function") {
       const authResult = await apiAuthenticateStudent(roll, pass);
@@ -197,37 +138,20 @@ function handleStudentLoginForm() {
     const userSession = {
       role: "student",
       name: finalName,
-=======
-    // Save Active Session in localStorage
-    const emailFormatted = `${name.toLowerCase().replace(/\s+/g, ".")}@example.com`;
-    const userSession = {
-      role: "student",
-      name: name,
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
       rollNo: roll,
       email: emailFormatted,
       degree: "B.Tech",
       branch: "CSE",
-<<<<<<< HEAD
       cpi: 7.8,
-=======
-      cpi: 7.6,
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
       backlogs: 0
     };
 
     localStorage.setItem("currentUser", JSON.stringify(userSession));
     localStorage.setItem("cc_student_profile", JSON.stringify(userSession));
-<<<<<<< HEAD
-=======
-
-    // Redirect to Dashboard
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
     window.location.href = "dashboard.html";
   });
 }
 
-<<<<<<< HEAD
 /* ================= 2. Student Registration Form ================= */
 function handleStudentRegisterForm() {
   const form = document.getElementById("studentRegisterForm");
@@ -344,9 +268,6 @@ function handleStudentRegisterForm() {
 }
 
 /* ================= 3. Admin Login Form Validation ================= */
-=======
-/* ================= 2. Admin Login Form Validation ================= */
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 function handleAdminLoginForm() {
   const form = document.querySelector('form[action="admin-dashboard.html"]');
   const staffInput = document.getElementById("staffId");
@@ -374,14 +295,9 @@ function handleAdminLoginForm() {
       return;
     }
 
-<<<<<<< HEAD
     const passCheck = checkPasswordPattern(pass);
     if (!passCheck.valid) {
       showError(errorMsg, passCheck.message);
-=======
-    if (pass.length < 4) {
-      showError(errorMsg, "⚠️ Password must be at least 4 characters long.");
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
       if (passInput) passInput.focus();
       return;
     }
@@ -396,15 +312,7 @@ function handleAdminLoginForm() {
   });
 }
 
-<<<<<<< HEAD
 // Strong Password Validator
-=======
-function showError(elem, text) {
-  elem.textContent = text;
-  elem.style.display = "block";
-}
-
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 function checkPasswordPattern(pass) {
   if (pass.length < 8) {
     return { valid: false, message: "⚠️ Password must be at least 8 characters long." };
@@ -421,7 +329,6 @@ function checkPasswordPattern(pass) {
   return { valid: true };
 }
 
-<<<<<<< HEAD
 function showAuthAlert(elem, text, type) {
   if (!elem) return;
   elem.textContent = text;
@@ -435,9 +342,6 @@ function showError(elem, text) {
 }
 
 /* ================= 4. Global Dynamic User Sync Across Pages ================= */
-=======
-/* ================= 3. Global Dynamic User Sync ================= */
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 function syncDynamicUser() {
   const storedUser = localStorage.getItem("currentUser");
   if (!storedUser) return;
@@ -452,13 +356,10 @@ function syncDynamicUser() {
   if (!user || !user.name) return;
 
   const initials = getInitials(user.name);
-<<<<<<< HEAD
   const userDegree = user.degree || "B.Tech";
   const userBranch = user.branch || "CSE";
   const userCpi = typeof user.cpi !== "undefined" ? Number(user.cpi).toFixed(1) : "7.8";
   const userCollege = user.college || "GLA University, Mathura";
-=======
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 
   // A. Topbar Navbar (All Pages)
   const userChip = document.querySelector(".topbar .user-chip");
@@ -471,7 +372,6 @@ function syncDynamicUser() {
 
   // B. Resume Page (resume.html)
   const resumePhoto = document.querySelector(".resume-header .profile-photo");
-<<<<<<< HEAD
   if (resumePhoto) resumePhoto.textContent = initials;
 
   const resumeName = document.querySelector(".resume-header h1");
@@ -583,22 +483,6 @@ function syncDynamicUser() {
     }
     if (progSkills.length >= 2 && user.skills.length > 4) {
       progSkills[1].textContent = user.skills.slice(4).join(" · ");
-=======
-  if (resumePhoto) {
-    resumePhoto.textContent = initials;
-  }
-
-  const resumeName = document.querySelector(".resume-header h1");
-  if (resumeName) {
-    resumeName.textContent = user.name;
-  }
-
-  const resumeContact = document.querySelector(".resume-header .contact");
-  if (resumeContact && user.email) {
-    const phoneEmailPara = resumeContact.querySelectorAll("p")[1];
-    if (phoneEmailPara) {
-      phoneEmailPara.textContent = `+91 98XXXXXXXX · ${user.email}`;
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
     }
   }
 
@@ -612,11 +496,7 @@ function syncDynamicUser() {
     if (statusAvatar) statusAvatar.textContent = initials;
     if (statusName) statusName.textContent = user.name;
     if (statusRoll && user.rollNo) {
-<<<<<<< HEAD
       statusRoll.textContent = `Roll No: ${user.rollNo} | ${userDegree} (${userBranch})`;
-=======
-      statusRoll.textContent = `Roll No: ${user.rollNo} | ${user.branch || "CSE"}`;
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
     }
   }
 
@@ -633,34 +513,27 @@ function syncDynamicUser() {
   const profileHeroName = document.querySelector(".profile-hero .identity h2");
   if (profileHeroName) profileHeroName.textContent = user.name;
 
-<<<<<<< HEAD
   const profileHeroDegreeP = document.querySelector(".profile-hero .identity > div > p");
   if (profileHeroDegreeP) {
     profileHeroDegreeP.textContent = `${userDegree} · ${userBranch}`;
   }
 
-=======
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   const enrollmentMeta = document.querySelector(".meta-line span:first-child");
   if (enrollmentMeta && user.rollNo) {
     enrollmentMeta.textContent = `Enrollment: ${user.rollNo}`;
   }
 
-<<<<<<< HEAD
   const collegeMeta = document.querySelector(".meta-line span:nth-child(2)");
   if (collegeMeta) {
     collegeMeta.textContent = userCollege;
   }
 
-=======
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
   document.querySelectorAll(".detail-grid .detail").forEach(function (detail) {
     const label = detail.querySelector("span")?.textContent?.trim().toLowerCase();
     const strong = detail.querySelector("strong");
     if (!strong) return;
 
     if (label?.includes("full name")) strong.textContent = user.name;
-<<<<<<< HEAD
     if (label?.includes("roll number")) strong.textContent = user.rollNo;
     if (label?.includes("email")) strong.textContent = user.email;
     if (label?.includes("phone") && user.phone) strong.textContent = user.phone;
@@ -734,11 +607,6 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
-=======
-    if (label?.includes("roll number") && user.rollNo) strong.textContent = user.rollNo;
-    if (label?.includes("email") && user.email) strong.textContent = user.email;
-  });
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 }
 
 function getInitials(fullName) {
@@ -748,11 +616,7 @@ function getInitials(fullName) {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-<<<<<<< HEAD
 /* ================= 5. Logout Session Handler ================= */
-=======
-/* ================= 4. Logout Session Handler ================= */
->>>>>>> 8d44d6ef2b3653c6afb8dfd43d4cf599e578d218
 function setupLogout() {
   document.querySelectorAll('a[href*="index.html"]').forEach(function (link) {
     if (link.textContent.toLowerCase().includes("logout")) {
